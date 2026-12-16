@@ -384,5 +384,16 @@ document.body.append(c);bits.push([c,Math.random()*110,.06+Math.random()*.12])}
 const move=()=>bits.forEach(([c,y,v])=>{const t=matchMedia("(prefers-reduced-motion:reduce)").matches?0:scrollY*v/innerHeight*100;c.style.top=(((y-t)%110+110)%110-5)+"vh"});
 addEventListener("scroll",move,{passive:true});move();
 </script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://hxftdivubdfqyribozuh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_41f2epK4yKZ5fEZsLbB_Cg_i9rVez5z";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Supabase подключён");
+</script></body>
 </html>
