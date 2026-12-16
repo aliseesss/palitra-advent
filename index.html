@@ -336,7 +336,7 @@ async function loadCalendarFromSupabase(){
       event_type: "open",
       day_date: "2026-12-" + String(18+i).padStart(2,"0"),
       visitor_id: visitorId,
-      details: {day: 18+i}
+     details: {day: 18+i, staff: staffMode || testMode}
     }).then(({error})=>{
       if(error) console.error("Ошибка статистики открытия:",error);
     });
