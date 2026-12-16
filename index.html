@@ -418,39 +418,5 @@ const supabaseClient = window.supabase.createClient(
 console.log("Supabase подключён");
   loadCalendarFromSupabase();
 </script><script>
-async function adminLogin() {
-  const email = prompt("Введите email администратора");
-  if (!email) return;
-
-  const password = prompt("Введите пароль Supabase");
-  if (!password) return;
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    alert("Ошибка входа: " + error.message);
-    return;
-  }
-
-  const { data: admin, error: adminError } = await supabaseClient
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", data.user.id)
-    .maybeSingle();
-
-  if (adminError || !admin) {
-    await supabaseClient.auth.signOut();
-    alert("У вас нет прав администратора");
-    return;
-  }
-
-  alert("Вход администратора выполнен!");
-}
-
-</script><button onclick="adminLogin()" style="position:fixed;bottom:10px;right:10px;z-index:9999">
-  Вход администратора
-</button></body>
+</body>
 </html>
