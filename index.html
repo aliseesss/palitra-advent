@@ -415,7 +415,18 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-console.log("Supabase подключён");
+console.log("Supabase подключён");const visitorId = localStorage.getItem("palitra_visitor_id") || crypto.randomUUID();
+localStorage.setItem("palitra_visitor_id", visitorId);
+
+supabaseClient.from("calendar_events").insert({
+  event_type: "visit",
+  visitor_id: visitorId,
+  details: {
+    page: "advent"
+  }
+}).then(({ error }) => {
+  if (error) console.error("Ошибка статистики:", error);
+});
   loadCalendarFromSupabase();
 </script><script>
 </body>
