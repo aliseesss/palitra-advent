@@ -450,8 +450,9 @@ if (!sessionStorage.getItem("palitra_visit_recorded")) {
     event_type: "visit",
     visitor_id: visitorId,
     details: {
-      page: "advent"
-    }
+  page: "advent",
+  staff: staffMode || testMode
+}
   }).then(({ error }) => {
     if (error) console.error("Ошибка статистики:", error);
   });
