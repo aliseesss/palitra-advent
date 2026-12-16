@@ -281,7 +281,7 @@ textarea{width:100%;border:2px solid var(--pink);border-radius:16px;padding:12px
 }
 ]</script>
 <script>
-const C=JSON.parse(document.getElementById("content").textContent),DAYS=C;
+let DAYS = JSON.parse(document.getElementById("content").textContent);
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const LS={get:k=>{try{return localStorage.getItem("pa_"+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem("pa_"+k,v)}catch(e){}}};
 // col,row,colspan,rowspan
@@ -293,7 +293,27 @@ const grid=document.getElementById("grid"),card=document.getElementById("card"),
 const seen=new Set();
 const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Kaliningrad"}).format(new Date());
 const open=i=>demo.checked||today>="2026-12-"+(18+i);
-function draw(){
+async function loadCalendarFromSupabase(){
+  try {
+    const { data, error } = await supabaseClient
+      .from("calendar_days")
+      .select("day_date, content, is_published")
+      .eq("is_published", true);
+
+    if (error) throw error;
+
+    data.forEach(row => {
+      const index = Number(row.day_date.slice(-2)) - 18;
+      if (index >= 0 && index < 14) {
+        DAYS[index] = { ...DAYS[index], ...row.content };
+      }
+    });
+
+    draw();
+  } catch (error) {
+    console.error("Ошибка загрузки календаря:", error);
+  }
+}function draw(){
   grid.innerHTML="";
   document.getElementById("pill").textContent="Открыто "+DAYS.filter((d,i)=>open(i)).length+" из 14";
   DAYS.forEach((d,i)=>{
@@ -395,5 +415,6 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("Supabase подключён");
+  loadCalendarFromSupabase();
 </script></body>
 </html>
