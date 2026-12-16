@@ -324,7 +324,32 @@ async function loadCalendarFromSupabase(){
     b.className=(i===13?" fin":" p"+(i%3))+(open(i)?"":" locked")+(!demo.checked&&today==="2026-12-"+(18+i)?" now":"")+(seen.has(i)?" seen":"");
     b.innerHTML="<b>"+(18+i)+"</b><small>декабря</small>"+(ICONS[i]&&open(i)&&LAYOUT[i][2]*LAYOUT[i][3]>1?'<span class="ic">'+ICONS[i]+"</span>":"");
     b.setAttribute("aria-label",(18+i)+" декабря"+(open(i)?"":", ещё закрыто"));
-    b.onclick=()=>{if(!open(i)){show(i);return}b.classList.add("opening");setTimeout(()=>{seen.add(i);show(i);b.classList.remove("opening");b.classList.add("seen")},450)};
+   b.onclick=()=>{
+  if(!open(i)){show(i);return}
+
+  const openKey = "palitra_opened_" + i;
+
+  if(!localStorage.getItem(openKey)){
+    localStorage.setItem(openKey,"1");
+
+    supabaseClient.from("calendar_events").insert({
+      event_type: "open",
+      day_date: "2026-12-" + String(18+i).padStart(2,"0"),
+      visitor_id: visitorId,
+      details: {day: 18+i}
+    }).then(({error})=>{
+      if(error) console.error("Ошибка статистики открытия:",error);
+    });
+  }
+
+  b.classList.add("opening");
+  setTimeout(()=>{
+    seen.add(i);
+    show(i);
+    b.classList.remove("opening");
+    b.classList.add("seen");
+  },450);
+};
     grid.append(b);
   });
 }
