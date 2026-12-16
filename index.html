@@ -291,6 +291,7 @@ const ORDER=["pink","peach","teal","mint","rose","pale","peach","teal","mint","p
 const grid=document.getElementById("grid"),card=document.getElementById("card"),demo=document.getElementById("demo");
 const seen=new Set();
 const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Kaliningrad"}).format(new Date());
+const staffMode = new URLSearchParams(location.search).get("staff") === "1";
 const testMode = new URLSearchParams(location.search).get("test") === "1";
 const open = i => testMode || today >= "2026-12-" + (18+i);
 async function loadCalendarFromSupabase(){
