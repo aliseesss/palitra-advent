@@ -363,12 +363,12 @@ function show(i){
     h+="<h2>"+esc(d.title)+"</h2>"+(d.img?'<img class="pic" src="'+esc(d.img)+'" alt="">':"")+"<p>"+esc(d.text)+"</p>";
     if(T==="promo"&&d.word)h+=reveal();
     if(T==="guess"){const r=LS.get("guess");
-     if(r){
+   if(r){
   h+='<div class="res">'+(
     r==="win"
-    ? 'Верно! Ваше слово: <b>'+esc(d.word)+'</b><p>Назовите это слово на кассе '+(18+i)+' декабря или покажите консультанту скриншот этого экрана.</p>'
+    ? 'Верно! Ваше слово: <b>'+esc(d.word)+'</b>'
     : 'Не угадали. Но мы не можем оставить вас без подарков!<p>Ваше слово: <b>ПОПЫТКА</b> — даёт скидку 5% на уход.</p>'
-  )+'</div>'
+  )+'<p>Назовите это слово на кассе '+(18+i)+' декабря или покажите консультанту скриншот этого экрана.</p></div>'
 }
       else h+='<p class="hint">Подсказка: '+esc(d.hint)+'</p><div class="opts">'+d.options.map((o,k)=>'<button class="opt" data-k="'+k+'">'+esc(o)+"</button>").join("")+"</div>"}
     if(T==="myths")h+=d.items.map((m,k)=>'<div class="myth"><button>Миф: '+esc(m[0])+'</button><p hidden>Правда: '+esc(m[1])+"</p></div>").join("");
