@@ -354,7 +354,7 @@ async function loadCalendarFromSupabase(){
   });
 }
 function reveal(w,i){return '<button class="snow">Слово дня спрятано под снегом. Коснитесь</button>'}
-function bindSnow(root,w,i){const sn=root.querySelector(".snow");if(sn)sn.onclick=()=>{sn.style.opacity=0;setTimeout(()=>sn.outerHTML='<span class="word">'+esc(w)+"</span><p>Назовите это слово на кассе "+(18+i)+" декабря.</p>",700)}}
+function bindSnow(root,w,i){const sn=root.querySelector(".snow");if(sn)sn.onclick=()=>{sn.style.opacity=0;setTimeout(()=>sn.outerHTML='<span class="word">'+esc(w)+"</span><p>Назовите это слово на кассе "+(18+i)+" декабря или покажите консультанту скриншот этого экрана.</p>",700)}}
 function checks(items,key){const st=(LS.get(key)||"").split(",");return items.map((t,k)=>'<label class="chk"><input type="checkbox" data-k="'+k+'"'+(st.includes(String(k))?" checked":"")+"><span>"+esc(t)+"</span></label>").join("")}
 function show(i){
   const d=DAYS[i],T=d.type;let h='<div><button class="back">Назад к календарю</button>';
