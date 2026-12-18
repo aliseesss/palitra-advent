@@ -392,10 +392,6 @@ function show(i){
   const ok=+b.dataset.k===d.correct-1;
   LS.set("guess",ok?"win":"lose");
   show(i);
-  if(ok){
-    const res=card.querySelector(".res");
-    res.insertAdjacentHTML("afterend",'<p>Назовите это слово на кассе '+(18+i)+' декабря или покажите консультанту скриншот этого экрана.</p>');
-  }
 });
     card.querySelectorAll(".myth button").forEach(b=>b.onclick=()=>{const p=b.nextElementSibling;p.hidden=!p.hidden});
     card.querySelectorAll(".look").forEach(b=>b.onclick=()=>{const l=d.looks[b.dataset.k];card.querySelector("#lk").innerHTML="<h3>"+esc(l.title)+"</h3>"+(l.img?'<img class="pic" src="'+esc(l.img)+'" alt="">':"")+"<p>"+esc(l.text)+"</p>"})}
