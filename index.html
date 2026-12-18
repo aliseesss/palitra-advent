@@ -382,7 +382,15 @@ function show(i){
       if(d.type==="checklist"){const miss=d.items.filter((t,k)=>!cs[k].checked);out.innerHTML=miss.length?esc(d.outro)+": "+miss.map(esc).join(", ")+".":"Косметичка полностью готова!"}
       else if(d.type==="bingo"){const q=n/d.items.length;out.textContent=n+" из "+d.items.length+". "+(q>=.85?d.res[0]:q>=.45?d.res[1]:d.res[2])}
       else{const v=card.querySelector("#wish").value.trim();if(!v){out.textContent="Напишите желание.";return}try{navigator.clipboard.writeText(v)}catch(e){}out.innerHTML='Желание скопировано. Отправьте его нам: <a href="'+esc(d.dm)+'" target="_blank" rel="noopener">написать</a>'}};
-    card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===d.correct-1;LS.set("guess",ok?"win":"lose");show(i)});
+   card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const ok=+b.dataset.k===d.correct-1;
+  LS.set("guess",ok?"win":"lose");
+  show(i);
+  if(ok){
+    const res=card.querySelector(".res");
+    res.insertAdjacentHTML("afterend",'<p>Назовите это слово на кассе '+(18+i)+' декабря или покажите консультанту скриншот этого экрана.</p>');
+  }
+});
     card.querySelectorAll(".myth button").forEach(b=>b.onclick=()=>{const p=b.nextElementSibling;p.hidden=!p.hidden});
     card.querySelectorAll(".look").forEach(b=>b.onclick=()=>{const l=d.looks[b.dataset.k];card.querySelector("#lk").innerHTML="<h3>"+esc(l.title)+"</h3>"+(l.img?'<img class="pic" src="'+esc(l.img)+'" alt="">':"")+"<p>"+esc(l.text)+"</p>"})}
   card.scrollTop=0;card.classList.add("on");
