@@ -468,6 +468,7 @@ if (!sessionStorage.getItem("palitra_visit_recorded")) {
   });
 }
   loadCalendarFromSupabase();
+  setInterval(loadCalendarFromSupabase, 15000);
 </script><script>
 </body>
 </html>
