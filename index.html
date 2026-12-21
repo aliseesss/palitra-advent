@@ -423,7 +423,7 @@ function show(i){
 }
     card.querySelectorAll('.chk input').forEach(c=>c.onchange=()=>LS.set(d.type==="bingo"?"bng":"chk"+i,[...card.querySelectorAll(".chk input")].filter(x=>x.checked).map(x=>x.dataset.k).join(",")));
     const go=card.querySelector(".go2"),out=card.querySelector("#out");
-    if(go)go.onclick=()=>{const cs=[...card.querySelectorAll(".chk input")],n=cs.filter(x=>x.checked).length;
+  if(go && d.type!=="poll")go.onclick=async()=>{const cs=[...card.querySelectorAll(".chk input")],n=cs.filter(x=>x.checked).length;
      if(d.type==="checklist"){
   out.textContent="Запоминайте пустующие окошки и завтра заглядывайте за выгодой на эти продукты!";
 }
