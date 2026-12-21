@@ -381,6 +381,46 @@ function show(i){
   card.querySelector(".back").onclick=()=>card.classList.remove("on");
   if(open(i)){
     if(d.type==="promo")bindSnow(card,d.word,i);
+    if(d.type==="poll"){
+  const voteBtn=card.querySelector("#voteBtn");
+  const voteResult=card.querySelector("#voteResult");
+  const voteKey="palitra_vote_2026-12-24";
+  const alreadyVoted=localStorage.getItem(voteKey);
+
+  if(alreadyVoted){
+    voteResult.textContent="Вы уже проголосовали. Спасибо! 💗";
+    voteBtn.disabled=true;
+  }
+
+  voteBtn.onclick=async()=>{
+    const selected=card.querySelector('input[name="calendar-poll"]:checked');
+
+    if(!selected){
+      voteResult.textContent="Сначала выберите вариант.";
+      return;
+    }
+
+    voteBtn.disabled=true;
+    voteResult.textContent="Сохраняем ваш голос...";
+
+    const {error}=await supabaseClient.from("calendar_votes").insert({
+      day_date:"2026-12-24",
+      option:d.options[Number(selected.value)],
+      visitor_id:visitorId
+    });
+
+    if(error){
+      voteResult.textContent=error.code==="23505"
+        ?"Вы уже проголосовали. Спасибо! 💗"
+        :"Не удалось сохранить голос. Попробуйте ещё раз.";
+      voteBtn.disabled=false;
+      return;
+    }
+
+    localStorage.setItem(voteKey,"1");
+    voteResult.textContent="Ваш голос учтён! Спасибо за участие! 💗";
+  };
+}
     card.querySelectorAll('.chk input').forEach(c=>c.onchange=()=>LS.set(d.type==="bingo"?"bng":"chk"+i,[...card.querySelectorAll(".chk input")].filter(x=>x.checked).map(x=>x.dataset.k).join(",")));
     const go=card.querySelector(".go2"),out=card.querySelector("#out");
     if(go)go.onclick=()=>{const cs=[...card.querySelectorAll(".chk input")],n=cs.filter(x=>x.checked).length;
