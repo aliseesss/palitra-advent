@@ -445,7 +445,7 @@ function show(i){
   if(error){
     out.textContent=error.code==="23505"
       ?"Вы уже отправили пожелание. Спасибо! 💗"
-      :"Не удалось отправить. Попробуйте ещё раз.";
+      :"Ошибка: "+error.message;
     return;
   }
 
