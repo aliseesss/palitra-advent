@@ -428,7 +428,29 @@ function show(i){
   out.textContent="Запоминайте пустующие окошки и завтра заглядывайте за выгодой на эти продукты!";
 }
       else if(d.type==="bingo"){const q=n/d.items.length;out.textContent=n+" из "+d.items.length+". "+(q>=.85?d.res[0]:q>=.45?d.res[1]:d.res[2])}
-      else{const v=card.querySelector("#wish").value.trim();if(!v){out.textContent="Напишите желание.";return}try{navigator.clipboard.writeText(v)}catch(e){}out.innerHTML='Желание скопировано. Отправьте его нам: <a href="'+esc(d.dm)+'" target="_blank" rel="noopener">написать</a>'}};
+      else{
+  const v=card.querySelector("#wish").value.trim();
+  if(!v){
+    out.textContent="Напишите желание.";
+    return;
+  }
+
+  out.textContent="Отправляем...";
+  const {error}=await supabaseClient.from("calendar_wishes").insert({
+    day_date:"2026-12-30",
+    message:v,
+    visitor_id:visitorId
+  });
+
+  if(error){
+    out.textContent=error.code==="23505"
+      ?"Вы уже отправили пожелание. Спасибо! 💗"
+      :"Не удалось отправить. Попробуйте ещё раз.";
+    return;
+  }
+
+  out.textContent="Ваше пожелание отправлено! Спасибо! 💗";
+}
    card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
   const ok=+b.dataset.k===d.correct-1;
   LS.set("guess",ok?"win":"lose");
