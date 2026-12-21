@@ -167,7 +167,7 @@ textarea{width:100%;border:2px solid var(--pink);border-radius:16px;padding:12px
 "Помада или блеск",
 "Сияющие тени!",
 "Спрей-фиксатор",
-"Мицеллярная вода или гидрофильное масло для снятие самого стойкого макияжа",
+"Мицеллярная вода или гидрофильное масло для снятие самого стойкого макияжа"
 ],
 "outro": "Не хватает",
 "img": ""
@@ -384,7 +384,9 @@ function show(i){
     card.querySelectorAll('.chk input').forEach(c=>c.onchange=()=>LS.set(d.type==="bingo"?"bng":"chk"+i,[...card.querySelectorAll(".chk input")].filter(x=>x.checked).map(x=>x.dataset.k).join(",")));
     const go=card.querySelector(".go2"),out=card.querySelector("#out");
     if(go)go.onclick=()=>{const cs=[...card.querySelectorAll(".chk input")],n=cs.filter(x=>x.checked).length;
-      if(d.type==="checklist"){const miss=d.items.filter((t,k)=>!cs[k].checked);out.innerHTML=miss.length?esc(d.outro)+": "+miss.map(esc).join(", ")+".":"Косметичка полностью готова!"}
+     if(d.type==="checklist"){
+  out.textContent="Запоминайте пустующие окошки и завтра заглядывайте за выгодой на эти продукты!";
+}
       else if(d.type==="bingo"){const q=n/d.items.length;out.textContent=n+" из "+d.items.length+". "+(q>=.85?d.res[0]:q>=.45?d.res[1]:d.res[2])}
       else{const v=card.querySelector("#wish").value.trim();if(!v){out.textContent="Напишите желание.";return}try{navigator.clipboard.writeText(v)}catch(e){}out.innerHTML='Желание скопировано. Отправьте его нам: <a href="'+esc(d.dm)+'" target="_blank" rel="noopener">написать</a>'}};
    card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
