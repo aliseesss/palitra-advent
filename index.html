@@ -451,7 +451,8 @@ function show(i){
 
   out.textContent="Ваше пожелание отправлено! Спасибо! 💗";
 }
-   card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+};
+card.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
   const ok=+b.dataset.k===d.correct-1;
   LS.set("guess",ok?"win":"lose");
   show(i);
