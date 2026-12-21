@@ -372,7 +372,7 @@ function show(i){
       else h+='<p class="hint">Подсказка: '+esc(d.hint)+'</p><div class="opts">'+d.options.map((o,k)=>'<button class="opt" data-k="'+k+'">'+esc(o)+"</button>").join("")+"</div>"}
     if(T==="myths")h+=d.items.map((m,k)=>'<div class="myth"><button>Миф: '+esc(m[0])+'</button><p hidden>Правда: '+esc(m[1])+"</p></div>").join("");
     if(T==="checklist")h+=checks(d.items,"chk"+i)+'<button class="go2">Показать, чего не хватает</button><p class="res" id="out"></p>';
-    if(T==="poll")h+='<div class="poll">'+d.options.map((o,k)=>'<label><input type="radio" name="calendar-poll" value="'+k+'"> '+esc(o)+'</label>').join("")+'</div><button class="go2" id="voteBtn">Проголосовать</button><p class="res" id="voteResult"></p>';
+    if(T==="poll")h+='<div class="poll">'+d.options.map((o,k)=>'<label><input type="radio" name="calendar-poll" value="'+k+'"> '+esc(o)+'</label>').join("")+'</div><button class="vote-submit" id="voteBtn">Проголосовать</button><p class="res" id="voteResult"></p>';
     if(T==="looks")h+='<div class="looks">'+d.looks.map((l,k)=>'<button class="look" data-k="'+k+'">'+(l.img?'<img src="'+esc(l.img)+'" alt="">':'<div class="ph"></div>')+"<span>"+esc(l.title)+"</span></button>").join("")+'</div><div id="lk"></div>';
     if(T==="bingo")h+=checks(d.items,"bng")+'<button class="go2">Узнать результат</button><p class="res" id="out"></p>';
     if(T==="wish")h+='<textarea id="wish" rows="4" placeholder="Моё желание…"></textarea><button class="go2">Отправить нам</button><p class="res" id="out"></p>';
