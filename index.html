@@ -412,7 +412,7 @@ function show(i){
     if(error){
       voteResult.textContent=error.code==="23505"
         ?"Вы уже проголосовали. Спасибо! 💗"
-        :"Не удалось сохранить голос. Попробуйте ещё раз.";
+        :"Ошибка: "+error.message;
       voteBtn.disabled=false;
       return;
     }
