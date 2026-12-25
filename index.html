@@ -58,6 +58,20 @@ i.front{z-index:2;width:22px;height:40px;opacity:.9}
 @keyframes drift{from{rotate:-25deg}to{rotate:35deg}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pic{display:block;width:100%;border-radius:20px;margin:12px 0}
+  .day-gallery{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:8px;
+}
+.day-gallery .pic{
+  flex:0 0 85%;
+  width:85%;
+  max-width:85%;
+  scroll-snap-align:center;
+}
 .hint{font-weight:600;color:var(--pink)}
 .opts{display:grid;gap:10px;margin-top:14px}
 #card .opt,#card .go2{width:100%;background:#fff;color:#222220;border:2px solid var(--pink);margin-top:10px}
