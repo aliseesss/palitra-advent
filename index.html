@@ -386,7 +386,7 @@ function show(i){
   card.innerHTML=h;
   card.querySelector(".back").onclick=()=>card.classList.remove("on");
   if(open(i)){
-    if(d.type==="promo")bindSnow(card,d.word,i);
+   if(d.type==="promo"||d.type==="gallerypromo")bindSnow(card,d.word,i);
     if(d.type==="poll"){
   const voteBtn=card.querySelector("#voteBtn");
   const voteResult=card.querySelector("#voteResult");
