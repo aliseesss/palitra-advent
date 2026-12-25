@@ -359,7 +359,13 @@ function show(i){
   const d=DAYS[i],T=d.type;let h='<div><button class="back">Назад к календарю</button>';
   if(!open(i)){h+="<h2>Ещё рано</h2><p>Это окошко откроется "+(18+i)+" декабря.</p></div>"}
   else{
-    h+="<h2>"+esc(d.title)+"</h2>"+(d.img?'<img class="pic" src="'+esc(d.img)+'" alt="">':"")+"<p>"+esc(d.text)+"</p>";
+   if(T==="gallerypromo"){
+  h+="<h2>"+esc(d.title)+"</h2><p>"+esc(d.text)+"</p>";
+  h+='<div class="day-gallery">'+d.images.map(src=>'<img class="pic" src="'+esc(src)+'" alt="">').join("")+'</div>';
+  if(d.word)h+=reveal();
+}else{
+  h+="<h2>"+esc(d.title)+"</h2>"+(d.img?'<img class="pic" src="'+esc(d.img)+'" alt="">':"")+"<p>"+esc(d.text)+"</p>";
+}
     if(T==="promo"&&d.word)h+=reveal();
     if(T==="guess"){const r=LS.get("guess");
    if(r){
