@@ -378,7 +378,7 @@ function show(i){
   h+='<div class="day-gallery">'+d.images.map(src=>'<img class="pic" src="'+esc(src)+'" alt="">').join("")+'</div>';
   if(d.word)h+=reveal();
 }else{
-  h+="<h2>"+esc(d.title)+"</h2>"+(d.img?'<img class="pic" src="'+esc(d.img)+'" alt="">':"")+"<p>"+esc(d.text)+"</p>";
+  h+="<h2>"+esc(d.title)+"</h2>"+(d.img?'<img class="pic" src="'+esc(d.img)+'" alt="">':"")+"<p>"+esc(d.text).replace(/\n/g,"<br>")+"</p>";
 }
     if(T==="promo"&&d.word)h+=reveal();
     if(T==="guess"){const r=LS.get("guess");
